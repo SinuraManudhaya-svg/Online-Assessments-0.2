@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="pg_take">Exam – ACC Online Assessments</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Online quizzes, assignments and exams for Anuradhapura Central College.">
+  <meta name="theme-color" content="#0b0f0c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/loaders.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/boot.js"></script>
+</head>
+<body class="exam-page">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <!-- 1. MAIN LOADING SCREEN — shown once per browser session -->
+  <div id="splash" role="status" aria-live="polite" aria-label="Loading ACC Online Assessments">
+    <div class="sp-k t"></div><div class="sp-k b"></div>
+    <div class="sp-in">
+      <div class="sp-crest" aria-hidden="true"><svg class="sp-ring" viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="56"/><circle class="pg" id="spPg" cx="60" cy="60" r="56"/></svg><img src="img/logo.png" alt=""></div>
+      <div class="sp-pct" id="spPct" aria-hidden="true">00%</div>
+      <div class="sp-est">Est. 1947</div>
+      <div class="sp-motto" aria-hidden="true"><span id="spMotto"></span><i class="sp-cur"></i></div>
+      <div class="sp-name">Central College Anuradhapura</div>
+      <div class="sp-sub">Online Assessments</div>
+    </div>
+  </div>
+  <!-- 2. PAGE LOADER — shown while moving between pages -->
+  <div id="subload" role="status" aria-live="polite" aria-hidden="true">
+    <div class="sl-bar"><i></i></div>
+    <div class="sl-card"><span class="spin" aria-hidden="true"></span><span id="slText" data-i18n="loading">Loading…</span></div>
+  </div>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="brandlink" href="index.html">
+        <span class="crest" aria-hidden="true"><img src="img/logo.png" alt=""></span>
+        <span class="brand"><b data-i18n="college">Anuradhapura Central College</b><small data-i18n="brand_sub">Online Assessments</small></span>
+      </a>
+    </div>
+  </header>
+  <div class="demo-bar" id="demoBar" hidden data-i18n="demo_notice">Demo mode: everything is saved only in this browser.</div>
+
+
+  <main id="main" class="narrow">
+    <section id="intro" hidden>
+      <a class="btn ghost sm" href="dashboard.html"><span aria-hidden="true">←</span> <span data-i18n="back">Back</span></a>
+      <h1 id="introTitle" style="margin-top:14px">…</h1>
+      <p class="muted" id="introMeta"></p>
+      <div class="card accent">
+        <h3 id="rulesTitle">Rules</h3>
+        <ul class="rules">
+          <li data-i18n="r_stay">Stay on this page. Switching tabs or apps is recorded.</li>
+          <li id="ruleFs" data-i18n="r_fs">The exam runs in full screen. Exiting it is recorded.</li>
+          <li data-i18n="r_copy">Copy, paste, right-click and printing are disabled.</li>
+          <li id="ruleCam" data-i18n="r_cam">Your camera must stay on. It checks that you are alone.</li>
+          <li id="ruleLimit"></li>
+          <li data-i18n="r_timer">The timer keeps running if you close the page.</li>
+        </ul>
+      </div>
+      <label class="check"><input type="checkbox" id="agree"> <span data-i18n="agree">I understand and agree to these rules.</span></label>
+      <div class="err" id="introErr" role="alert"></div>
+      <button class="gold lg" id="goBtn" type="button" disabled>Start</button>
+    </section>
+  </main>
+
+  <!-- THE EXAM ROOM (shown by exam.js once the exam starts) -->
+  <div id="examview" class="noselect" hidden>
+    <div class="exam-bar">
+      <div class="in">
+        <span class="timer" id="tm" role="timer">--:--</span>
+        <span class="pill" id="wn"></span>
+        <strong class="sp" id="examTitle"></strong>
+        <span class="muted" id="ansCount"></span>
+      </div>
+    </div>
+    <div class="qprog"><i id="qprog"></i></div>
+    <div class="wrap" style="max-width:860px;padding-top:18px;padding-bottom:70px">
+      <div class="qnav" id="qnav" role="navigation" aria-label="Questions"></div>
+      <div class="q" id="qbox"></div>
+      <div class="row">
+        <button class="ghost" id="pv" type="button" data-i18n="prev">Previous</button>
+        <span class="sp"></span>
+        <button id="nx" type="button" data-i18n="next">Next</button>
+        <button class="gold" id="fin" type="button" hidden>Submit</button>
+      </div>
+    </div>
+  </div>
+  <div id="layer"></div>
+  <script src="js/core.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api-local.js"></script>
+  <script src="js/api-remote.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/live.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="js/pages/take.js"></script>
+</body>
+</html>

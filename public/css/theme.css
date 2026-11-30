@@ -1,0 +1,64 @@
+/* ==========================================================================
+   theme.css — Anuradhapura Central College colours
+   Black, green and yellow, each in light / normal / dark shades.
+   Change a value here and the whole website follows.
+   Extra colour themes ([data-accent]) and dark mode ([data-theme]) are further down.
+   ========================================================================== */
+:root{
+  /* brand palette */
+  --black:#0b0f0c;
+  --green-d:#0c3b22;      /* dark green  */
+  --green:#14683a;        /* green       */
+  --green-l:#e1f3e7;      /* light green */
+  --yellow-d:#b8860b;     /* dark yellow */
+  --yellow:#f2c230;       /* yellow      */
+  --yellow-l:#fff4cf;     /* light yellow*/
+  --green-m:#17753f; --yellow-hi:#ffe27a; --black-2:#050805;
+  /* dark-mode shades (each colour theme sets its own) */
+  --dk-brand:#7fd69a;--dk-brand-l:#10301c;--dk-bg:#070b08;--dk-bg2:#0b120d;--dk-card:#0f1711;--dk-line:#223027;--dk-link:#8fe0a8;--dk-muted:#9fb3a5;--dk-accent-l:#2a2406;--dk-goldbg:#3a3208;--dk-goldink:#f5d96b;--dk-ink:#eef6f0;
+
+  /* semantic tokens (light theme) */
+  --brand:var(--green);  --brand-l:var(--green-l);
+  --accent:var(--yellow); --accent-d:var(--yellow-d); --accent-l:var(--yellow-l);
+  --bg:#f3f7f3; --bg-2:#e9f1ea; --card:#ffffff; --ink:#0f1a13; --muted:#56655a; --line:#d9e4dc;
+  --link:#14683a; --btn-ink:#ffffff;
+  --goldbg:#fff0b3; --goldink:#5e4700;
+  --ok:#1b7a43; --okbg:#e1f3e7; --warn:#8a6500; --warnbg:#fff4cf; --bad:#c23030; --badbg:#fbe7e7;
+
+  --shadow-sm:0 1px 2px rgba(11,15,12,.06),0 1px 3px rgba(11,15,12,.08);
+  --shadow-md:0 6px 20px rgba(11,15,12,.10);
+  --shadow-lg:0 18px 50px rgba(11,15,12,.18);
+  --r:14px; --r-sm:10px;
+
+  --head:"Montserrat",system-ui,"Segoe UI",sans-serif;
+  --small:"Roboto",system-ui,"Segoe UI",sans-serif;   /* short labels: 3-4 words */
+  --body:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+/* ---- extra colour themes ---- */
+:root[data-accent="ocean"]{
+  --green-d:#0b2f66;--green:#1457b8;--green-m:#1a66d1;--green-l:#e3eefc;--yellow-d:#0b7aa8;--yellow:#38bdf8;--yellow-hi:#8bdcff;--yellow-l:#def4ff;--black:#0a1220;--black-2:#050a14;
+  --bg:#f1f5fb;--bg-2:#e5edf8;--line:#d3deee;--ink:#0e1726;--muted:#566478;--link:#1457b8;--goldbg:#cfeeff;--goldink:#05425e;
+  --dk-brand:#7db6ff;--dk-brand-l:#0e2347;--dk-bg:#070b12;--dk-bg2:#0b111b;--dk-card:#0f1621;--dk-line:#202c3d;--dk-link:#9cc7ff;--dk-muted:#9fb0c5;--dk-accent-l:#06222f;--dk-goldbg:#07334a;--dk-goldink:#8bdcff;--dk-ink:#eef3fb}
+:root[data-accent="royal"]{
+  --green-d:#3b1a73;--green:#5b2fb0;--green-m:#6a3cc7;--green-l:#efe7fb;--yellow-d:#b8860b;--yellow:#f2c230;--yellow-hi:#ffe27a;--yellow-l:#fff4cf;--black:#0f0a1a;--black-2:#08050f;
+  --bg:#f6f3fb;--bg-2:#ece6f6;--line:#ddd3ee;--ink:#1a1226;--muted:#625773;--link:#5b2fb0;--goldbg:#fff0b3;--goldink:#5e4700;
+  --dk-brand:#c1a3ff;--dk-brand-l:#26134d;--dk-bg:#0a0710;--dk-bg2:#100b19;--dk-card:#150f20;--dk-line:#2c2240;--dk-link:#d0b8ff;--dk-muted:#b0a3c5;--dk-accent-l:#2a2406;--dk-goldbg:#3a3208;--dk-goldink:#f5d96b;--dk-ink:#f4eefb}
+:root[data-accent="sunset"]{
+  --green-d:#7a2a06;--green:#c2410c;--green-m:#d9500f;--green-l:#fde8dc;--yellow-d:#b8860b;--yellow:#fbbf24;--yellow-hi:#ffe08a;--yellow-l:#fff3d1;--black:#1a0f0a;--black-2:#0f0805;
+  --bg:#fbf5f1;--bg-2:#f5e9e1;--line:#ecd9cc;--ink:#24140c;--muted:#6e5a4d;--link:#b23a0a;--goldbg:#fff0b3;--goldink:#5e4700;
+  --dk-brand:#ffa070;--dk-brand-l:#3d1706;--dk-bg:#0e0805;--dk-bg2:#150d08;--dk-card:#1b110b;--dk-line:#35241a;--dk-link:#ffb990;--dk-muted:#c5ae9f;--dk-accent-l:#2a2406;--dk-goldbg:#3a3208;--dk-goldink:#f5d96b;--dk-ink:#fbf0ea}
+:root[data-accent="rose"]{
+  --green-d:#70102f;--green:#b0173f;--green-m:#c81d4b;--green-l:#fde4eb;--yellow-d:#b8860b;--yellow:#f2c230;--yellow-hi:#ffe27a;--yellow-l:#fff4cf;--black:#1a0a10;--black-2:#0e0509;
+  --bg:#fbf3f5;--bg-2:#f5e5ea;--line:#ecd3da;--ink:#25101a;--muted:#6e5560;--link:#b0173f;--goldbg:#fff0b3;--goldink:#5e4700;
+  --dk-brand:#ff8aa8;--dk-brand-l:#3d0d1e;--dk-bg:#0e0709;--dk-bg2:#150b0e;--dk-card:#1b0f13;--dk-line:#35202a;--dk-link:#ffa6bd;--dk-muted:#c5a9b3;--dk-accent-l:#2a2406;--dk-goldbg:#3a3208;--dk-goldink:#f5d96b;--dk-ink:#fbeef2}
+/* ---- dark mode: "auto" follows the device, data-theme forces light/dark ---- */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --brand:var(--dk-brand);--brand-l:var(--dk-brand-l);--bg:var(--dk-bg);--bg-2:var(--dk-bg2);--card:var(--dk-card);--ink:var(--dk-ink);--muted:var(--dk-muted);--line:var(--dk-line);
+  --link:var(--dk-link);--btn-ink:#04130a;--goldbg:var(--dk-goldbg);--goldink:var(--dk-goldink);--okbg:#10301c;--ok:#6fd59a;
+  --warnbg:#3a3008;--warn:#f2c94c;--badbg:#3a1616;--bad:#f08080;--accent-l:var(--dk-accent-l);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-md:0 6px 20px rgba(0,0,0,.45);--shadow-lg:0 18px 50px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --brand:var(--dk-brand);--brand-l:var(--dk-brand-l);--bg:var(--dk-bg);--bg-2:var(--dk-bg2);--card:var(--dk-card);--ink:var(--dk-ink);--muted:var(--dk-muted);--line:var(--dk-line);
+  --link:var(--dk-link);--btn-ink:#04130a;--goldbg:var(--dk-goldbg);--goldink:var(--dk-goldink);--okbg:#10301c;--ok:#6fd59a;
+  --warnbg:#3a3008;--warn:#f2c94c;--badbg:#3a1616;--bad:#f08080;--accent-l:var(--dk-accent-l);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-md:0 6px 20px rgba(0,0,0,.45);--shadow-lg:0 18px 50px rgba(0,0,0,.6);color-scheme:dark}

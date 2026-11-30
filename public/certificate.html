@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Certificate – ACC Online Assessments</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Online quizzes, assignments and exams for Anuradhapura Central College.">
+  <meta name="theme-color" content="#0b0f0c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/loaders.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <!-- 1. MAIN LOADING SCREEN — shown once per browser session -->
+  <div id="splash" role="status" aria-live="polite" aria-label="Loading ACC Online Assessments">
+    <div class="sp-k t"></div><div class="sp-k b"></div>
+    <div class="sp-in">
+      <div class="sp-crest" aria-hidden="true"><svg class="sp-ring" viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="56"/><circle class="pg" id="spPg" cx="60" cy="60" r="56"/></svg><img src="img/logo.png" alt=""></div>
+      <div class="sp-pct" id="spPct" aria-hidden="true">00%</div>
+      <div class="sp-est">Est. 1947</div>
+      <div class="sp-motto" aria-hidden="true"><span id="spMotto"></span><i class="sp-cur"></i></div>
+      <div class="sp-name">Central College Anuradhapura</div>
+      <div class="sp-sub">Online Assessments</div>
+    </div>
+  </div>
+  <!-- 2. PAGE LOADER — shown while moving between pages -->
+  <div id="subload" role="status" aria-live="polite" aria-hidden="true">
+    <div class="sl-bar"><i></i></div>
+    <div class="sl-card"><span class="spin" aria-hidden="true"></span><span id="slText" data-i18n="loading">Loading…</span></div>
+  </div>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="brandlink" href="index.html">
+        <span class="crest" aria-hidden="true"><img src="img/logo.png" alt=""></span>
+        <span class="brand"><b data-i18n="college">Anuradhapura Central College</b><small data-i18n="brand_sub">Online Assessments</small></span>
+      </a>
+      <a class="chip-user" id="userChip" href="account.html" hidden><span class="avatar sm" id="userAv" aria-hidden="true">?</span><span class="nm" id="userName"></span></a>
+      <button class="icon-btn" id="logoutBtn" type="button" hidden data-i18n="signout">Sign out</button>
+    </div>
+  </header>
+  <div class="demo-bar" id="demoBar" hidden data-i18n="demo_notice">Demo mode: everything is saved only in this browser.</div>
+  <nav class="subnav" data-role="admin" aria-label="Main" hidden>
+    <div class="subnav-in">
+        <a href="admin.html"><span class="ic" aria-hidden="true">📈</span><span data-i18n="ad_overview">Overview</span></a>
+        <a href="admin-users.html"><span class="ic" aria-hidden="true">👥</span><span data-i18n="ad_users">Users</span></a>
+        <a href="admin-classes.html"><span class="ic" aria-hidden="true">🏫</span><span>Classes</span></a>
+        <a href="admin-audit.html"><span class="ic" aria-hidden="true">📜</span><span>Audit log</span></a>
+        <a href="admin-integrity.html"><span class="ic" aria-hidden="true">🛡️</span><span data-i18n="ad_integrity">Integrity</span></a>
+        <a href="admin-assessments.html" data-also="assessment-results.html create.html"><span class="ic" aria-hidden="true">🗂️</span><span data-i18n="ad_assess">All assessments</span></a>
+        <a href="admin-settings.html"><span class="ic" aria-hidden="true">⚙️</span><span data-i18n="ad_settings">Settings</span></a>
+        <a href="announcements.html"><span class="ic" aria-hidden="true">📣</span><span>News</span></a>
+        <a href="messages.html"><span class="ic" aria-hidden="true">✉️</span><span>Messages</span></a>
+        <a href="admin-feedback.html"><span class="ic" aria-hidden="true">💬</span><span data-i18n="ad_feedback">Feedback</span></a>
+            <a href="attendance.html"><span class="ic" aria-hidden="true">🗓️</span><span>Attendance</span></a>
+    </div>
+  </nav>
+
+  <nav class="subnav" data-role="teacher" aria-label="Main" hidden>
+    <div class="subnav-in">
+        <a href="class-results.html"><span class="ic" aria-hidden="true">🏫</span><span>My class</span></a>
+        <a href="teacher.html" data-also="assessment-results.html"><span class="ic" aria-hidden="true">🗂️</span><span data-i18n="nav_assess">My assessments</span></a>
+        <a href="create.html"><span class="ic" aria-hidden="true">➕</span><span data-i18n="nav_new">New assessment</span></a>
+        <a href="announcements.html"><span class="ic" aria-hidden="true">📣</span><span>News</span></a>
+        <a href="messages.html"><span class="ic" aria-hidden="true">✉️</span><span>Messages</span></a>
+        <a href="feedback.html"><span class="ic" aria-hidden="true">💬</span><span data-i18n="tab_feedback">Feedback</span></a>
+            <a href="attendance.html"><span class="ic" aria-hidden="true">🗓️</span><span>Attendance</span></a>
+    </div>
+  </nav>
+
+  <nav class="subnav" data-role="student" aria-label="Main" hidden>
+    <div class="subnav-in">
+        <a href="dashboard.html"><span class="ic" aria-hidden="true">🏠</span><span data-i18n="tab_home">Home</span></a>
+        <a href="quizzes.html"><span class="ic" aria-hidden="true">📝</span><span data-i18n="tab_quizzes">Quizzes</span></a>
+        <a href="exams.html"><span class="ic" aria-hidden="true">🎓</span><span data-i18n="tab_exams">Exams</span></a>
+        <a href="assignments.html" data-also="assignment.html"><span class="ic" aria-hidden="true">📄</span><span data-i18n="tab_assign">Assignments</span></a>
+        <a href="results.html" data-also="result.html"><span class="ic" aria-hidden="true">📊</span><span data-i18n="tab_results">My results</span></a>
+            <a href="achievements.html"><span class="ic" aria-hidden="true">🏆</span><span>Achievements</span></a>
+        <a href="study.html"><span class="ic" aria-hidden="true">🧠</span><span>Study</span></a>
+        <a href="calendar.html"><span class="ic" aria-hidden="true">📅</span><span>Calendar</span></a>
+        <a href="announcements.html"><span class="ic" aria-hidden="true">📣</span><span>News</span></a>
+        <a href="messages.html"><span class="ic" aria-hidden="true">✉️</span><span>Messages</span></a>
+        <a href="feedback.html"><span class="ic" aria-hidden="true">💬</span><span data-i18n="tab_feedback">Feedback</span></a>
+    </div>
+  </nav>
+
+  <main id="main"><div class="page-head no-print"><h1>Certificate</h1><span class="sp"></span><button type="button" id="prt">Print / Save as PDF</button></div><div id="cert" class="cert" aria-live="polite"></div></main>
+  <script src="js/core.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api-local.js"></script>
+  <script src="js/api-remote.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/certificate.js"></script>
+</body>
+</html>

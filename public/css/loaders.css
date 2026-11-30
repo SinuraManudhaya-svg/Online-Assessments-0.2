@@ -1,0 +1,84 @@
+/* ==========================================================================
+   loaders.css — every loading screen on the website
+   1. Main loading screen  (#splash)     first visit of a session
+   2. Page loader          (#subload)    moving between pages
+   3. Skeleton placeholders (.skel)      while a page's data loads
+   4. Button loaders       (button.busy) while an action runs
+   5. Exam preparing / submitting overlays (.overlay .box.prep)
+   ========================================================================== */
+
+/* ---------- 1. Main loading screen (school crest, % counter, "Est. 1947", typed motto) ---------- */
+#splash{display:none;position:fixed;inset:0;z-index:5000;overflow:hidden;color:#fff;text-align:center;padding:24px;place-items:center;
+  background:radial-gradient(ellipse at 50% 35%,#1d8a4d 0%,#14683a 38%,#0a3d22 75%,#06260f 100%)}
+html.show-splash #splash{display:grid}
+#splash::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 12% 88%,rgba(242,194,48,.16),transparent 38%),radial-gradient(circle at 90% 10%,rgba(242,194,48,.12),transparent 34%);pointer-events:none}
+#splash .sp-in{position:relative;display:grid;gap:8px;justify-items:center;max-width:460px}
+#splash .sp-crest{position:relative;width:132px;height:132px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#splash .sp-crest img{width:112px;height:112px;border-radius:50%;object-fit:cover}
+#splash .sp-ring{position:absolute;top:-12px;left:-12px;right:auto;bottom:auto;width:156px;height:156px;max-width:none;transform:rotate(-90deg);margin:0}
+#splash .sp-ring circle{fill:none;stroke-width:3;stroke-linecap:round}
+#splash .sp-ring .tr{stroke:rgba(255,255,255,.18)}
+#splash .sp-ring .pg{stroke:#f2c230;stroke-dasharray:352;stroke-dashoffset:352}
+#splash .sp-pct{margin-top:18px;font:800 3.4rem/1 var(--head,"Montserrat",sans-serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#f2c230;text-shadow:0 2px 18px rgba(0,0,0,.3)}
+#splash .sp-est{font:500 .8rem/1 var(--small,"Roboto",sans-serif);letter-spacing:.42em;text-transform:uppercase;opacity:.85;padding-left:.42em}
+#splash .sp-motto{min-height:1.6em;margin-top:8px;font:600 1.15rem/1.4 var(--head,"Montserrat",sans-serif);letter-spacing:.06em}
+#splash .sp-cur{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-.15em;background:#f2c230}
+#splash .sp-name{margin-top:6px;font:700 1rem/1.3 var(--head,"Montserrat",sans-serif)}
+#splash .sp-sub{font:400 .8rem/1.3 var(--small,"Roboto",sans-serif);opacity:.75;letter-spacing:.14em;text-transform:uppercase}
+#splash .sp-k{position:absolute;left:0;right:0;height:50.5%;background:#06260f;transition:transform .75s cubic-bezier(.77,0,.18,1);z-index:2}
+#splash .sp-k.t{top:0}#splash .sp-k.b{bottom:0}
+#splash.go .sp-in{opacity:0;transform:scale(.96);transition:opacity .3s,transform .3s}
+#splash.go{background:transparent}#splash.go::before{opacity:0}
+#splash.go .sp-k.t{transform:translateY(-100%)}#splash.go .sp-k.b{transform:translateY(100%)}
+#splash .sp-k{visibility:hidden}#splash.go .sp-k{visibility:visible}
+@media (prefers-reduced-motion:no-preference){
+  #splash .sp-crest{animation:spPop .7s cubic-bezier(.2,.9,.3,1.2) both}
+  #splash .sp-cur{animation:spBlink .8s steps(1) infinite}
+  #splash .sp-crest::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(242,194,48,.5);animation:spRing 2s ease-out infinite}
+}
+@media (max-width:420px){#splash .sp-pct{font-size:2.8rem}#splash .sp-motto{font-size:1rem}}
+@keyframes spPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes spRing{0%{transform:scale(.95);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+@keyframes spBlink{50%{opacity:0}}
+
+/* ---------- 2. Page loader (moving between pages) ---------- */
+#subload{position:fixed;inset:0;z-index:4000;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+#subload.on{display:grid}
+#subload.bar-only{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+#subload.bar-only .sl-card{display:none}
+#subload .sl-bar{position:fixed;top:0;left:0;right:0;height:4px;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+#subload .sl-bar i{display:block;height:4px;width:35%;background:var(--accent);border-radius:0 4px 4px 0}
+#subload .sl-card{display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:14px 22px;box-shadow:var(--shadow-lg);font-weight:600}
+.spin{display:inline-block;width:24px;height:24px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);flex:none}
+@media (prefers-reduced-motion:no-preference){
+  #subload .sl-bar i{animation:spSlide 1s ease-in-out infinite}
+  .spin{animation:slSpin .8s linear infinite}
+  #subload.on .sl-card{animation:spUp .25s ease both}
+}
+@keyframes slSpin{to{transform:rotate(360deg)}}
+
+/* ---------- 3. Skeleton placeholders ---------- */
+.skel{border-radius:10px;background:var(--line)}
+.skel-card{height:140px;border-radius:var(--r)}
+@media (prefers-reduced-motion:no-preference){
+  .skel{background:linear-gradient(90deg,var(--line) 25%,color-mix(in srgb,var(--line) 45%,var(--card)) 50%,var(--line) 75%);background-size:200% 100%;animation:shimmer 1.3s ease-in-out infinite}
+}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* ---------- 4. Button loaders ---------- */
+button.busy,.btn.busy{opacity:.85;pointer-events:none}
+button.busy::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){button.busy::before{animation:slSpin .7s linear infinite}}
+
+/* ---------- 5. Overlays: exam preparing / submitting / warnings ---------- */
+.overlay{position:fixed;inset:0;z-index:3500;background:rgba(5,10,7,.92);display:grid;place-items:center;padding:20px}
+.overlay .box{background:var(--card);color:var(--ink);border-radius:var(--r);max-width:460px;width:100%;padding:26px;border-top:6px solid var(--bad);box-shadow:var(--shadow-lg)}
+.overlay .box.prep{border-top-color:var(--accent)}
+.steps{list-style:none;margin:14px 0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.steps li.now{color:var(--ink);font-weight:600}.steps li.done{color:var(--ok)}
+.steps .mk{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:none}
+.steps li.now .mk{border-color:var(--brand);border-top-color:transparent}
+.steps li.done .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+@media (prefers-reduced-motion:no-preference){.steps li.now .mk{animation:slSpin .8s linear infinite}}

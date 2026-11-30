@@ -1,0 +1,61 @@
+/* ==========================================================================
+   app.css — pages for signed-in users: dashboards, lists, results, the exam
+   room, assessment builder and the administration panel.
+   ========================================================================== */
+
+/* ---------- dashboard ---------- */
+.me{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.me h1{margin:0}
+.banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--accent-l);border:1px solid var(--accent);border-left:6px solid var(--accent);border-radius:var(--r-sm);padding:12px 16px;margin:16px 0}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin:18px 0}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{display:flex;flex-direction:column;gap:2px;padding:14px 16px}
+.stat .ic{font-size:1.3rem}
+.stat .num{font:700 1.9rem var(--head);line-height:1.2}
+.score{font:700 2.2rem var(--head)}
+.sec{display:flex;align-items:center;gap:10px;margin:28px 0 12px}.sec h2{margin:0}
+.meter{height:9px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;border-radius:6px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.meter i.hi{background:var(--brand)}.meter i.mid{background:var(--accent-d)}.meter i.lo{background:var(--bad)}
+.pct{font:700 1.1rem var(--head);color:var(--brand);margin-left:8px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;font-size:.9rem}
+.bar .meter{margin:0}
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+.ring{--p:0;transition:--p 1.1s cubic-bezier(.2,.8,.2,1);width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;margin:6px auto 14px}
+.ring.mid{background:conic-gradient(var(--accent-d) calc(var(--p)*1%),var(--line) 0)}
+.ring.lo{background:conic-gradient(var(--bad) calc(var(--p)*1%),var(--line) 0)}
+.ring span{width:118px;height:118px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 2rem var(--head)}
+
+/* ---------- exam room ---------- */
+.noselect{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.exam-bar{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:3px solid var(--accent);padding:10px 20px;box-shadow:var(--shadow-sm)}
+.exam-bar .in{max-width:900px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.timer{font:700 1.4rem var(--head);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.qprog{height:5px;background:var(--line)}.qprog i{display:block;height:100%;background:var(--brand);width:0;transition:width .4s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:14px 0;box-shadow:var(--shadow-sm)}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:13px 14px;margin:10px 0;cursor:pointer;min-height:50px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--brand)}
+.opt:has(input:checked){border-color:var(--brand);background:var(--brand-l)}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.qnav button{width:42px;padding:0;background:var(--card);color:var(--ink);border-color:var(--line)}
+.qnav button.done{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.qnav button.cur{border-color:var(--accent);border-width:2px}
+.cam{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:96px;height:72px;border-radius:10px;border:2px solid var(--accent);object-fit:cover;z-index:45;background:#000}
+.rules{padding-left:20px;margin:6px 0 0}.rules li{margin:6px 0}
+
+/* ---------- assessment builder ---------- */
+.qb{border:1.5px dashed var(--line);border-radius:var(--r-sm);padding:14px;margin:12px 0;background:var(--card)}
+.builder-bar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:760px){.builder-bar{bottom:68px}}
+
+/* ---------- administration ---------- */
+.filters{display:grid;gap:12px;grid-template-columns:2fr 1fr;margin:12px 0}
+@media (max-width:560px){.filters{grid-template-columns:1fr}}
+.role-pill{font-size:.75rem}
+.switch{display:flex;gap:14px;align-items:center;font-weight:600}
+.switch input{width:22px;height:22px}
+
+/* the exam room has its own bar, so the site header steps aside */
+body.in-exam .hdr,body.in-exam .demo-bar{display:none}

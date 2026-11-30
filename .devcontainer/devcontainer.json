@@ -1,0 +1,8 @@
+{
+  "name": "ACC Online Assessments",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "ACC Online Assessments", "onAutoForward": "openBrowser" } },
+  "containerEnv": { "DATA_DIR": "/tmp/acc-dev-data", "ADMIN_EMAIL": "admin@school.local", "ADMIN_PASSWORD": "dev-admin-password" },
+  "postAttachCommand": "npm start"
+}

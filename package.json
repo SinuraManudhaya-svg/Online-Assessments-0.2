@@ -1,0 +1,17 @@
+{
+  "name": "acc-online-assessments",
+  "version": "2.0.0",
+  "description": "Online quizzes, exams and assignments for Anuradhapura Central College",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "test": "node --no-warnings --test test/*.test.js",
+    "test:ui": "node test/ui-school.js && node test/ui-smoke.js && node test/ui-theme.js && node test/ui-a11y.js",
+    "test:load": "node test/load.js 300"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

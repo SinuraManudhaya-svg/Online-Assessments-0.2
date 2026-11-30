@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="pg_home">ACC Online Assessments – Anuradhapura Central College</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Online quizzes, assignments and exams for Anuradhapura Central College.">
+  <meta name="theme-color" content="#0b0f0c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/loaders.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <!-- 1. MAIN LOADING SCREEN — shown once per browser session -->
+  <div id="splash" role="status" aria-live="polite" aria-label="Loading ACC Online Assessments">
+    <div class="sp-k t"></div><div class="sp-k b"></div>
+    <div class="sp-in">
+      <div class="sp-crest" aria-hidden="true"><svg class="sp-ring" viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="56"/><circle class="pg" id="spPg" cx="60" cy="60" r="56"/></svg><img src="img/logo.png" alt=""></div>
+      <div class="sp-pct" id="spPct" aria-hidden="true">00%</div>
+      <div class="sp-est">Est. 1947</div>
+      <div class="sp-motto" aria-hidden="true"><span id="spMotto"></span><i class="sp-cur"></i></div>
+      <div class="sp-name">Central College Anuradhapura</div>
+      <div class="sp-sub">Online Assessments</div>
+    </div>
+  </div>
+  <!-- 2. PAGE LOADER — shown while moving between pages -->
+  <div id="subload" role="status" aria-live="polite" aria-hidden="true">
+    <div class="sl-bar"><i></i></div>
+    <div class="sl-card"><span class="spin" aria-hidden="true"></span><span id="slText" data-i18n="loading">Loading…</span></div>
+  </div>
+
+
+
+  <header class="hdr" id="top">
+    <div class="hdr-in">
+      <a class="brandlink" href="index.html">
+        <span class="crest" aria-hidden="true"><img src="img/logo.png" alt=""></span>
+        <span class="brand"><b data-i18n="college">Anuradhapura Central College</b><small data-i18n="brand_sub">Online Assessments</small></span>
+      </a>
+      <nav class="lp-nav" id="lpNav" aria-label="Sections">
+        <a href="#features" data-i18n="lp_nav_features">Features</a>
+        <a href="#how" data-i18n="lp_nav_how">How it works</a>
+        <a href="#integrity" data-i18n="lp_nav_integrity">Anti-cheating</a>
+        <a href="#roles" data-i18n="lp_nav_roles">For everyone</a>
+        <a href="#faq" data-i18n="lp_nav_faq">FAQ</a>
+      </nav>
+      <a class="btn gold sm lp-hide-sm" href="login.html" data-guest data-i18n="signin">Sign in</a>
+      <a class="btn gold sm" href="dashboard.html" data-authed hidden data-i18n="lp_dash">Go to dashboard</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="lpNav" data-i18n-aria="lp_menu">☰</button>
+    </div>
+  </header>
+
+  <main id="main" style="max-width:none;padding:0;animation:none">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+      <div class="wrap">
+        <div>
+          <span class="eyebrow"><span aria-hidden="true">🏫</span><span data-i18n="lp_eyebrow">Anuradhapura Central College · Online Assessments</span></span>
+          <h1 id="heroTitle"><span data-i18n="lp_h1a">Quizzes, assignments and exams,</span> <em data-i18n="lp_h1b">taken fairly.</em></h1>
+          <p class="lead" data-i18n="lp_lead">One place for every online assessment at our school. Students learn and sit tests from home or class. Teachers see proof, not guesses.</p>
+          <div class="cta">
+            <a class="btn gold lg" href="login.html" data-guest data-i18n="signin">Sign in</a>
+            <a class="btn gold lg" href="dashboard.html" data-authed hidden data-i18n="lp_dash">Go to dashboard</a>
+            <a class="btn ghost lg" href="login.html?tab=register" data-guest data-i18n="create_acct">Create account</a>
+            <a class="btn ghost lg" href="#integrity" data-i18n="lp_try">Try the integrity demo</a>
+          </div>
+          <div class="badges" aria-label="Highlights">
+            <span data-i18n="lp_b1">5 colour themes</span><span data-i18n="lp_b2">Phone friendly</span><span data-i18n="lp_b3">Dark mode</span><span data-i18n="lp_b4">No installs for students</span>
+          </div>
+        </div>
+        <div class="mock reveal" aria-hidden="true">
+          <div class="mock-card">
+            <div class="top"><span class="pill gold">Mathematics</span><span class="sp"></span><span class="tm" id="mockTm">24:59</span></div>
+            <b>Solve: 3x + 5 = 20. What is x?</b>
+            <div class="mock-opt"><i></i>3</div>
+            <div class="mock-opt sel"><i></i>5</div>
+            <div class="mock-opt"><i></i>15</div>
+            <div class="meter" style="margin-top:14px"><i class="hi" style="width:92%"></i></div>
+            <span class="muted">Integrity 92 · Warnings 0/3</span>
+          </div>
+          <div class="float f1"><span>🛡️</span>Tab switch detected</div>
+          <div class="float f2"><span>✅</span>Auto-graded on the server</div>
+          <div class="float f3"><span>🎨</span>5 colour themes</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip" id="schoolStrip" aria-label="Our school on ACC" hidden><div class="wrap">
+      <div><div class="num" id="psS" data-count="0">0</div><span class="l">Students</span></div><div><div class="num" id="psT" data-count="0">0</div><span class="l">Teachers</span></div>
+      <div><div class="num" id="psA" data-count="0">0</div><span class="l">Quizzes, exams &amp; assignments</span></div><div><div class="num" id="psR" data-count="0">0</div><span class="l">Results recorded</span></div></div></section>
+    <section class="wrap" id="newsSec" aria-label="School news" hidden><h2>School news</h2><div id="newsList" class="grid"></div></section>
+    <!-- ============ NUMBERS ============ -->
+    <section class="strip" id="strip" aria-label="At a glance">
+      <div class="wrap">
+        <div><div class="num" data-count="6">0</div><span class="l" data-i18n="lp_s1">Anti-cheating layers</span></div>
+        <div><div class="num" data-count="5">0</div><span class="l" data-i18n="lp_s2">Colour themes</span></div>
+        <div><div class="num" data-count="3">0</div><span class="l" data-i18n="lp_s3">Roles: student, teacher, admin</span></div>
+        <div><div class="num" data-count="0">0</div><span class="l" data-i18n="lp_s4">Correct answers sent to browsers</span></div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features" aria-labelledby="featTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="lp_nav_features">Features</span>
+          <h2 id="featTitle" data-i18n="lp_f_title">Everything a school needs to assess online</h2>
+          <p data-i18n="lp_f_sub">Built for our classrooms and our phones.</p>
+        </div>
+        <div class="features">
+          <article class="card lift feat reveal"><div class="ico" aria-hidden="true">🛡️</div><h3 data-i18n="lp_f1t">Integrity monitoring</h3><p data-i18n="lp_f1d">Leaving the tab, exiting full screen, copy and paste are recorded and warned. Too many warnings end the exam.</p></article>
+          <article class="card lift feat reveal d1"><div class="ico" aria-hidden="true">🎲</div><h3 data-i18n="lp_f2t">Shuffled questions and pools</h3><p data-i18n="lp_f2d">Every student gets a different order. Write 40 questions and show each student a random 20.</p></article>
+          <article class="card lift feat reveal d2"><div class="ico" aria-hidden="true">⏱️</div><h3 data-i18n="lp_f3t">Server-side clock and grading</h3><p data-i18n="lp_f3d">Time and marks are decided on the server, so they can't be changed from the browser.</p></article>
+          <article class="card lift feat reveal"><div class="ico" aria-hidden="true">🎨</div><h3 data-i18n="lp_f4t">Your look, your choice</h3><p data-i18n="lp_f4d">Pick light or dark mode and one of five colour themes from the paint-palette button.</p></article>
+          <article class="card lift feat reveal d1"><div class="ico" aria-hidden="true">📊</div><h3 data-i18n="lp_f5t">Progress dashboard</h3><p data-i18n="lp_f5d">Students see their average, best score and strongest subjects at a glance.</p></article>
+          <article class="card lift feat reveal d2"><div class="ico" aria-hidden="true">🗓️</div><h3 data-i18n="lp_f6t">Scheduling and retakes</h3><p data-i18n="lp_f6d">Open and close tests at set times. Allow a retake after a power cut with one click.</p></article>
+          <article class="card lift feat reveal"><div class="ico" aria-hidden="true">📝</div><h3 data-i18n="lp_f7t">Assignments with copy check</h3><p data-i18n="lp_f7d">Submissions are compared with each other and pasted text is reported to the teacher.</p></article>
+          <article class="card lift feat reveal d1"><div class="ico" aria-hidden="true">📱</div><h3 data-i18n="lp_f8t">Works on phones</h3><p data-i18n="lp_f8d">Responsive pages with a thumb-friendly bottom menu. No app to install.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section alt" id="how" aria-labelledby="howTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="lp_nav_how">How it works</span>
+          <h2 id="howTitle" data-i18n="lp_h_title">From question to result in three steps</h2>
+        </div>
+        <div class="steps-3">
+          <article class="card step3 reveal"><h3 data-i18n="lp_h1t">Teacher creates</h3><p class="muted" data-i18n="lp_h1d">Write questions, choose the time, the warning limit and whether the camera is needed. Publish.</p></article>
+          <article class="card step3 reveal d1"><h3 data-i18n="lp_h2t">Student sits it</h3><p class="muted" data-i18n="lp_h2d">The student reads the rules, starts, and answers. The exam is monitored from the first second.</p></article>
+          <article class="card step3 reveal d2"><h3 data-i18n="lp_h3t">Everyone sees results</h3><p class="muted" data-i18n="lp_h3d">Marks appear instantly. Teachers also get an integrity report showing exactly what happened.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ANTI-CHEATING + LIVE DEMO ============ -->
+    <section class="section band" id="integrity" aria-labelledby="intTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="lp_nav_integrity">Anti-cheating</span>
+          <h2 id="intTitle" style="color:#fff" data-i18n="lp_i_title">Six layers. Try them yourself.</h2>
+          <p data-i18n="lp_i_sub">Press the buttons on the right to see how a student's integrity score reacts.</p>
+        </div>
+        <div class="demo-grid">
+          <div class="layers reveal">
+            <div class="layer"><span class="n">1</span><div><b data-i18n="lp_l1t">Shuffled questions</b><span data-i18n="lp_l1d">Different order and options for every student.</span></div></div>
+            <div class="layer"><span class="n">2</span><div><b data-i18n="lp_l2t">Tab and focus detection</b><span data-i18n="lp_l2d">Switching tabs or apps is logged and warned.</span></div></div>
+            <div class="layer"><span class="n">3</span><div><b data-i18n="lp_l3t">Full-screen lock</b><span data-i18n="lp_l3d">Leaving full screen counts as a warning.</span></div></div>
+            <div class="layer"><span class="n">4</span><div><b data-i18n="lp_l4t">Copy, paste and shortcuts blocked</b><span data-i18n="lp_l4d">Right-click, copy, paste, print and developer shortcuts are stopped.</span></div></div>
+            <div class="layer"><span class="n">5</span><div><b data-i18n="lp_l5t">Camera check (optional)</b><span data-i18n="lp_l5d">Flags an empty seat or more than one face where the browser supports it.</span></div></div>
+            <div class="layer"><span class="n">6</span><div><b data-i18n="lp_l6t">Server in charge</b><span data-i18n="lp_l6d">The server keeps the clock, grades the answers and ends the exam at the limit.</span></div></div>
+          </div>
+          <div class="sim reveal d1" role="group" aria-labelledby="simTitle">
+            <h3 id="simTitle" data-i18n="lp_sim_t">Live integrity demo</h3>
+            <p class="muted" data-i18n="lp_sim_d">This is a simulation. Nothing is recorded.</p>
+            <div class="sim-score"><span class="num" id="simNum" aria-live="polite">100</span><div class="meter" id="simMeter"><i class="hi" style="width:100%"></i></div></div>
+            <span class="pill ok" id="simWarn">Warnings 0/3</span>
+            <div class="sim-btns" id="simBtns">
+              <button type="button" class="ghost sm" data-ev="tab" data-i18n="sim_tab">Switch tab</button>
+              <button type="button" class="ghost sm" data-ev="paste" data-i18n="sim_paste">Paste text</button>
+              <button type="button" class="ghost sm" data-ev="fs" data-i18n="sim_fs">Exit full screen</button>
+              <button type="button" class="ghost sm" data-ev="ctx" data-i18n="sim_ctx">Right-click</button>
+              <button type="button" class="ghost sm" data-ev="key" data-i18n="sim_key">Press Ctrl+C</button>
+            </div>
+            <ul class="sim-log" id="simLog" aria-live="polite"></ul>
+            <div class="sim-end" id="simEnd" role="alert" hidden data-i18n="sim_end">Warning limit reached. The exam is submitted automatically.</div>
+            <button type="button" class="sm" id="simReset" style="margin-top:12px" data-i18n="sim_reset">Start over</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROLES ============ -->
+    <section class="section" id="roles" aria-labelledby="roleTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="lp_nav_roles">For everyone</span>
+          <h2 id="roleTitle" data-i18n="lp_r_title">One site, three points of view</h2>
+        </div>
+        <div class="tabs-lp" id="roleTabs" role="tablist" aria-label="Roles">
+          <button type="button" role="tab" data-role="student" aria-selected="true" data-i18n="r_student">Student</button>
+          <button type="button" role="tab" data-role="teacher" aria-selected="false" data-i18n="r_teacher">Teacher</button>
+          <button type="button" role="tab" data-role="admin" aria-selected="false" data-i18n="r_admin">Administrator</button>
+        </div>
+        <div class="role-panel" data-panel="student" role="tabpanel">
+          <div class="role-item" data-i18n="lp_rs1">A home page with what to do next</div>
+          <div class="role-item" data-i18n="lp_rs2">Instant marks and a score ring for every quiz and exam</div>
+          <div class="role-item" data-i18n="lp_rs3">Average by subject, so you know where to improve</div>
+          <div class="role-item" data-i18n="lp_rs4">Resume an unfinished exam from where you stopped</div>
+        </div>
+        <div class="role-panel" data-panel="teacher" role="tabpanel" hidden>
+          <div class="role-item" data-i18n="lp_rt1">Build quizzes, exams and assignments in minutes</div>
+          <div class="role-item" data-i18n="lp_rt2">Random question pools, schedules and time limits</div>
+          <div class="role-item" data-i18n="lp_rt3">Integrity report with a timeline for every student</div>
+          <div class="role-item" data-i18n="lp_rt4">Copy check on assignments and one-click CSV export</div>
+        </div>
+        <div class="role-panel" data-panel="admin" role="tabpanel" hidden>
+          <div class="role-item" data-i18n="lp_ra1">School-wide numbers: students, teachers, flagged attempts</div>
+          <div class="role-item" data-i18n="lp_ra2">Add many students at once and reset passwords</div>
+          <div class="role-item" data-i18n="lp_ra3">One place to review every flagged attempt</div>
+          <div class="role-item" data-i18n="lp_ra4">Switch student self-sign-up on or off</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section alt" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="lp_nav_faq">FAQ</span>
+          <h2 id="faqTitle" data-i18n="lp_q_title">Questions people ask</h2>
+        </div>
+        <div class="faq reveal">
+          <details><summary data-i18n="lp_q1">Do students need to install anything?</summary><p data-i18n="lp_a1">No. It runs in a normal web browser on a phone, tablet or computer.</p></details>
+          <details><summary data-i18n="lp_q2">What if the internet drops during an exam?</summary><p data-i18n="lp_a2">Answers are saved as the student works. When the connection returns, the student can resume. The server's clock keeps running, and the reconnection is noted for the teacher.</p></details>
+          <details><summary data-i18n="lp_q3">Is the camera compulsory?</summary><p data-i18n="lp_a3">Only if the teacher turns it on for a test. Face checks work in browsers that support them; elsewhere the camera simply has to stay on.</p></details>
+          <details><summary data-i18n="lp_q4">Can it catch every kind of cheating?</summary><p data-i18n="lp_a4">No system can see a book or a phone beside the student. The monitoring makes cheating harder and gives teachers evidence to review. A teacher makes the final decision.</p></details>
+          <details><summary data-i18n="lp_q5">Can a student retake a test?</summary><p data-i18n="lp_a5">Only when the teacher allows it, with one click on the results page.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALL TO ACTION ============ -->
+    <section class="cta-band" aria-labelledby="ctaTitle">
+      <div class="wrap reveal">
+        <h2 id="ctaTitle" data-i18n="lp_cta_t">Ready to begin?</h2>
+        <p data-i18n="lp_cta_d">Sign in with the account your school gave you, or create a student account.</p>
+        <a class="btn dark lg" href="login.html" data-guest data-i18n="signin">Sign in</a>
+        <a class="btn dark lg" href="dashboard.html" data-authed hidden data-i18n="lp_dash">Go to dashboard</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div>
+        <strong data-i18n="college">Anuradhapura Central College</strong><br>
+        <span data-i18n="lp_foot">Online quizzes, assignments and exams, taken fairly.</span>
+      </div>
+      <div>
+        <a href="login.html" data-i18n="signin">Sign in</a> ·
+        <a href="login.html?tab=register" data-i18n="create_acct">Create account</a> ·
+        <a href="#top" data-i18n="lp_top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api-local.js"></script>
+  <script src="js/api-remote.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/landing.js"></script>
+</body>
+</html>

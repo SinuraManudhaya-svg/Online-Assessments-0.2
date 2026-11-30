@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="pg_login">Sign in – ACC Online Assessments</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Online quizzes, assignments and exams for Anuradhapura Central College.">
+  <meta name="theme-color" content="#0b0f0c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/loaders.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <!-- 1. MAIN LOADING SCREEN — shown once per browser session -->
+  <div id="splash" role="status" aria-live="polite" aria-label="Loading ACC Online Assessments">
+    <div class="sp-k t"></div><div class="sp-k b"></div>
+    <div class="sp-in">
+      <div class="sp-crest" aria-hidden="true"><svg class="sp-ring" viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="56"/><circle class="pg" id="spPg" cx="60" cy="60" r="56"/></svg><img src="img/logo.png" alt=""></div>
+      <div class="sp-pct" id="spPct" aria-hidden="true">00%</div>
+      <div class="sp-est">Est. 1947</div>
+      <div class="sp-motto" aria-hidden="true"><span id="spMotto"></span><i class="sp-cur"></i></div>
+      <div class="sp-name">Central College Anuradhapura</div>
+      <div class="sp-sub">Online Assessments</div>
+    </div>
+  </div>
+  <!-- 2. PAGE LOADER — shown while moving between pages -->
+  <div id="subload" role="status" aria-live="polite" aria-hidden="true">
+    <div class="sl-bar"><i></i></div>
+    <div class="sl-card"><span class="spin" aria-hidden="true"></span><span id="slText" data-i18n="loading">Loading…</span></div>
+  </div>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="brandlink" href="index.html">
+        <span class="crest" aria-hidden="true"><img src="img/logo.png" alt=""></span>
+        <span class="brand"><b data-i18n="college">Anuradhapura Central College</b><small data-i18n="brand_sub">Online Assessments</small></span>
+      </a>
+    </div>
+  </header>
+  <div class="demo-bar" id="demoBar" hidden data-i18n="demo_notice">Demo mode: everything is saved only in this browser.</div>
+
+
+  <div class="login-wrap">
+    <aside class="login-side">
+      <h1 data-i18n="hero_h">Quizzes, assignments and exams, taken fairly.</h1>
+      <p data-i18n="hero_p">Sign in to take your assessments from home or at school. Every attempt is monitored for academic integrity.</p>
+      <div class="shield-list">
+        <div class="shield"><i>1</i><div><b data-i18n="sh1_t">Questions are shuffled</b><span data-i18n="sh1_d">Each student sees a different order.</span></div></div>
+        <div class="shield"><i>2</i><div><b data-i18n="sh2_t">Tab switching is detected</b><span data-i18n="sh2_d">Leaving the exam, copying or pasting is logged.</span></div></div>
+        <div class="shield"><i>3</i><div><b data-i18n="sh3_t">Assignments are compared</b><span data-i18n="sh3_d">Submissions are checked for copying.</span></div></div>
+      </div>
+    </aside>
+
+    <main id="main" class="login-main" style="max-width:none;animation:none">
+      <div class="card accent login-card">
+        <h2 id="formTitle" data-i18n="signin">Sign in</h2>
+        <div class="seg" role="tablist" aria-label="Sign in or create account">
+          <button type="button" id="tabLogin" role="tab" aria-selected="true" data-i18n="signin">Sign in</button>
+          <button type="button" id="tabReg" role="tab" aria-selected="false" data-i18n="create_acct">Create account</button>
+        </div>
+
+        <form id="formLogin" novalidate>
+          <label for="le" data-i18n="email">Email</label>
+          <input id="le" type="email" required autocomplete="username" inputmode="email">
+          <label for="lp" data-i18n="password">Password</label>
+          <input id="lp" type="password" required autocomplete="current-password">
+          <div class="err" id="errLogin" role="alert"></div>
+          <button type="submit" id="loginBtn" style="width:100%" data-i18n="signin">Sign in</button>
+          <p style="text-align:center;margin:12px 0 0"><button type="button" class="ghost sm" id="forgotBtn">Forgot your password?</button></p>
+        </form>
+        <form id="formForgot" hidden novalidate>
+          <p class="muted">Enter your email. The administrator will give you a temporary password.</p>
+          <label for="fe">Email</label><input id="fe" type="email" autocomplete="email">
+          <div class="err" id="errForgot" role="alert"></div><div id="okForgot" role="status" class="muted"></div>
+          <button type="submit" id="forgotGo" style="width:100%">Send request</button>
+          <p style="text-align:center;margin:12px 0 0"><button type="button" class="ghost sm" id="forgotBack">Back to sign in</button></p>
+        </form>
+
+        <form id="formReg" hidden novalidate>
+          <label for="rn" data-i18n="name">Full name</label>
+          <input id="rn" required autocomplete="name">
+          <label for="rg" data-i18n="class">Class</label>
+          <select id="rg">
+            <option value="Grade 6" data-grade>Grade 6</option><option value="Grade 7" data-grade>Grade 7</option>
+            <option value="Grade 8" data-grade>Grade 8</option><option value="Grade 9" data-grade>Grade 9</option>
+            <option value="Grade 10" data-grade>Grade 10</option><option value="Grade 11" data-grade>Grade 11</option>
+            <option value="Grade 12" data-grade>Grade 12</option><option value="Grade 13" data-grade>Grade 13</option>
+          </select>
+          <label for="re" data-i18n="email">Email</label>
+          <input id="re" type="email" required autocomplete="username" inputmode="email">
+          <label for="rp" data-i18n="password">Password</label>
+          <input id="rp" type="password" required minlength="8" autocomplete="new-password">
+          <p class="hint" data-i18n="pw_hint">At least 8 characters.</p>
+          <div class="err" id="errReg" role="alert"></div>
+          <button type="submit" id="regBtn" style="width:100%" data-i18n="create_acct">Create account</button>
+        </form>
+
+        <p class="muted" id="regClosed" hidden data-i18n="reg_closed">Self sign-up is closed. Ask the school office for an account.</p>
+
+        <div id="demoBox" hidden style="margin-top:18px">
+          <p class="muted" style="margin-bottom:6px" data-i18n="demo_try">Demo mode: tap an account to try it</p>
+          <div class="demo-chips">
+            <button type="button" class="chip" data-email="student@acc.lk" data-pw="student123" data-i18n="r_student">Student</button>
+            <button type="button" class="chip" data-email="teacher@acc.lk" data-pw="teacher123" data-i18n="r_teacher">Teacher</button>
+            <button type="button" class="chip" data-email="admin@acc.lk" data-pw="admin123" data-i18n="r_admin">Administrator</button>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:18px"><a href="index.html" data-i18n="back_home">← Back to home page</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api-local.js"></script>
+  <script src="js/api-remote.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

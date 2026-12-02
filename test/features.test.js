@@ -462,4 +462,3 @@ test('HSTS only when served over HTTPS (COOKIE_SECURE=1); proxy IP only when tru
     assert.deepEqual([await reg('1.1.1.1', 1), await reg('1.1.1.1', 2), await reg('2.2.2.2', 3)], [200, 429, 200]); }
   finally { await L.stop(); }
 });
-

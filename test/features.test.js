@@ -461,3 +461,4 @@ test('HSTS only when served over HTTPS (COOKIE_SECURE=1); proxy IP only when tru
     const reg = (ip, n) => fetch(L.base + '/api/register', { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body: JSON.stringify({ name: 'P ' + n, email: `p${n}@t.lk`, password: 'password-1', grade: 'Grade 6' }) }).then(r => r.status);
     assert.deepEqual([await reg('1.1.1.1', 1), await reg('1.1.1.1', 2), await reg('2.2.2.2', 3)], [200, 429, 200]); }
   finally { await L.stop(); }
+});

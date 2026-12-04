@@ -234,5 +234,3 @@ html[lang=si] body,html[lang=ta] body{font-family:var(--body),'Noto Sans Sinhala
 @keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes dlgIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-
-

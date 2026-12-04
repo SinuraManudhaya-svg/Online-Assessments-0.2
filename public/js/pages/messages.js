@@ -16,3 +16,6 @@ boot({roles:["student","teacher","admin","parent"],run:async u=>{
   $("#mf").onsubmit=async e=>{e.preventDefault();$("#me").textContent="";try{await busy($("#mg"),()=>API.msgSend(WITH,$("#mb").value));$("#mb").value="";open(WITH)}catch(x){$("#me").textContent=tErr(x)}};
   setInterval(()=>{if(!document.hidden){threads().catch(()=>{});if(WITH)open(WITH).catch(()=>{})}},15000);
 }});
+
+
+

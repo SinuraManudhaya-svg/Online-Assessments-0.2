@@ -297,13 +297,13 @@ test('messages: students reach teachers only; alerts are queued', async () => {
 
 test('SMTP client talks to a mail server (fake server)', async () => {
   const net = require('node:net'), got = []; let data = '';
-  const srv = net.createServer(sock => { let inData = false; sock.write('220 hi\r\n');
+  const srv = net.createServer(sock => { let inData = false; sock.on('error', () => {}); sock.write('220 hi\r\n');
     sock.on('data', d => { for (const l of d.toString().split('\r\n')) { if (!l && !inData) continue;
       if (inData) { if (l === '.') { inData = false; sock.write('250 queued\r\n'); } else data += l + '\n'; continue; }
       got.push(l); if (/^EHLO/.test(l)) sock.write('250-x\r\n250 AUTH PLAIN\r\n'); else if (/^AUTH/.test(l)) sock.write('235 ok\r\n'); else if (/^DATA/.test(l)) { inData = true; sock.write('354 go\r\n'); } else if (/^QUIT/.test(l)) sock.end('221 bye\r\n'); else sock.write('250 ok\r\n'); } }); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   await require('../lib/notify').smtpSend({ host: '127.0.0.1', port: srv.address().port, user: 'u', pass: 'p', from: 'a@b.lk', starttls: false }, 'kid@x.lk\r\nBcc: evil@x.lk', 'Result\r\nBcc: evil', 'Marks 8/10');
-  srv.close(); assert.ok(got.some(l => l === 'RCPT TO:<kid@x.lkBcc: evil@x.lk>') || got.some(l => /^RCPT TO:<kid@x\.lk/.test(l)));
+  await new Promise(r => setTimeout(r, 100)); srv.close(); assert.ok(got.some(l => l === 'RCPT TO:<kid@x.lkBcc: evil@x.lk>') || got.some(l => /^RCPT TO:<kid@x\.lk/.test(l)));
   assert.ok(!/\nBcc:/.test(data)); assert.match(Buffer.from(data.split('\n\n').pop().replace(/\n/g, ''), 'base64').toString(), /Marks 8\/10/);
 });
 
@@ -320,10 +320,10 @@ test('report card: term, rank, comment, year-by-year; Excel exports open as zip/
 
 test('off-site backup: copies the database to another folder, encrypted when a key is set', async () => {
   const cp = require('node:child_process'), os = require('node:os'), fs2 = require('node:fs'), path2 = require('node:path');
-  const tmp = fs2.mkdtempSync(path2.join(os.tmpdir(), 'accbk-')), out = path2.join(tmp, 'off'), env = { ...process.env, DATA_DIR: path2.join(tmp, 'data'), BACKUP_COPY_DIR: out, BACKUP_ENCRYPT_KEY: 'a long secret passphrase' };
+  const tmp = fs2.mkdtempSync(path2.join(os.tmpdir(), 'accbk-')), out = path2.join(tmp, 'off'), env = { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0', DATA_DIR: path2.join(tmp, 'data'), BACKUP_COPY_DIR: out, BACKUP_ENCRYPT_KEY: 'a long secret passphrase' };
   const code = `const B=require('./lib/backup');const n=B.create('manual');setTimeout(()=>{const f=require('fs').readdirSync(process.env.BACKUP_COPY_DIR)[0];const d=B.decrypt(require('fs').readFileSync(require('path').join(process.env.BACKUP_COPY_DIR,f)),process.env.BACKUP_ENCRYPT_KEY);console.log(f.endsWith('.enc'),d.subarray(0,15).toString());try{B.decrypt(require('fs').readFileSync(require('path').join(process.env.BACKUP_COPY_DIR,f)),'wrong')}catch(e){console.log('wrong key rejected')}process.exit(0)},1500)`;
   const r = cp.spawnSync(process.execPath, ['--no-warnings', '-e', code], { env, cwd: path2.join(__dirname, '..'), encoding: 'utf8', timeout: 20000 });
-  fs2.rmSync(tmp, { recursive: true, force: true }); assert.match(r.stdout, /true SQLite format 3/); assert.match(r.stdout, /wrong key rejected/);
+  fs2.rmSync(tmp, { recursive: true, force: true }); const clean = r.stdout.replace(/\x1b\[[0-9;]*m/g, ''); assert.match(clean, /true SQLite format 3/); assert.match(clean, /wrong key rejected/);
 });
 
 test('extras: badges, leaderboard, mistakes, certificate, notifications, search, public stats', async () => {
@@ -462,4 +462,3 @@ test('HSTS only when served over HTTPS (COOKIE_SECURE=1); proxy IP only when tru
     assert.deepEqual([await reg('1.1.1.1', 1), await reg('1.1.1.1', 2), await reg('2.2.2.2', 3)], [200, 429, 200]); }
   finally { await L.stop(); }
 });
-

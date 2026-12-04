@@ -155,3 +155,6 @@ boot({roles:["teacher","admin"],run:async u=>{
   }
   showCfg();onLang(()=>{if(!$("#qsec").hidden)drawQ()});
 }});
+
+
+

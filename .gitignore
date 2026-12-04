@@ -5,3 +5,7 @@ data/
 node_modules/
 .env
 *.log
+
+# Firebase keys must never be committed
+*service-account*.json
+*firebase*key*.json

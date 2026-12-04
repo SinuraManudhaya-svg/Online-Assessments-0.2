@@ -167,6 +167,8 @@ route('GET', '/api/admin/archive', ['admin'], () => q('SELECT id,at,by_name,reas
 route('GET', '/api/admin/archive/:id', ['admin'], (c) => { const r = q1('SELECT * FROM archive WHERE id=?', c.params.id); if (!r) throw notFound(); return { ...r, payload: JSON.parse(r.payload) }; });
 
 /* ---------------- backups ---------------- */
+route('GET', '/api/admin/firebase', ['admin'], () => require('../lib/firestore').status());
+route('POST', '/api/admin/firebase/sync', ['admin'], async (c) => { const f = require('../lib/firestore'); if (!f.enabled()) throw bad('Firebase is not set up on the server yet.'); try { const r = await f.syncNow(); audit(c.user, 'firebase.sync', String(r.written), ''); return r; } catch (e) { throw bad(e.message); } });
 route('GET', '/api/admin/backups', ['admin'], () => ({ backups: backup.list() }));
 route('POST', '/api/admin/backups', ['admin'], (c) => { const f = backup.create('manual'); audit(c.user, 'backup.create', f, ''); return { ok: true, file: f, backups: backup.list() }; });
 

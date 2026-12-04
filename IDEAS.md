@@ -39,13 +39,10 @@
 | Parent accounts (admin links a parent to a child; parent sees report card, attendance, news) | done, tested (server + browser) |
 
 ## Not done
-- **Firebase** — planned last; needs your project ID and service-account key.
+- Firebase: a one-way Firestore mirror is built (lib/firestore.js) but not yet tried against a real Firebase project; using Firestore as the only database is not done.
 - **School photo gallery / video on the home page** — needs real photos or a video from the school; tell me where they are and I will add them.
 - **Screen reader**: only automated checks (66 page views, 0 issues). A real test with NVDA/JAWS/TalkBack by a person has **not** been done.
 - Email/SMS, TURN servers, off-site upload URL and Sinhala/Tamil wording: see the table above (built, but need real-world setup/review).
 - CSV import now reads matching and essay rows (checked with a small script, not a browser upload test).
 - Parents can now message teachers and the administrator (not students); the leaderboard is class-only and opt-in by design. The parent messaging page was tested through the API only, not clicked through in a browser.
 - Subtle animations (card rise-in, button press, dialogs, progress bars); all disabled by the reduce-motion setting.
-
-
-

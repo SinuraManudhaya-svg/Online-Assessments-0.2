@@ -21,3 +21,17 @@ Note: browsers only allow the camera on HTTPS or localhost.
 | Off-site backups | `BACKUP_COPY_DIR` (another disk / synced folder) and/or `BACKUP_UPLOAD_URL` (+ `BACKUP_UPLOAD_AUTH`); `BACKUP_ENCRYPT_KEY` encrypts the copy (keep this passphrase safe — without it the copy cannot be opened) |
 
 Live video, the camera and the "install as an app" feature need **HTTPS** (or localhost). Students add a phone number in Settings to get SMS. With nothing configured the site works as before and alerts are only listed as "skipped" in the outbox (Administration -> Settings).
+
+## Firebase (Firestore cloud copy)
+SQLite stays the live database. Setting these environment variables turns on a mirror that copies the data to Firestore every 10 minutes (`lib/firestore.js`):
+
+| Variable | Meaning |
+|---|---|
+| `FIREBASE_PROJECT_ID` | your Firebase project ID |
+| `FIREBASE_SERVICE_ACCOUNT_FILE` | path to the service-account key file (keep it outside the project folder) |
+| `FIREBASE_SERVICE_ACCOUNT` | the key JSON as text (instead of the file, e.g. on a host) |
+| `FIREBASE_SYNC_MINUTES` | optional, default 10 |
+| `FIREBASE_PREFIX` | optional collection prefix, default `acc_` |
+
+Never copied: password hashes, login sessions, camera snapshots, the email/SMS outbox. Admin can check `GET /api/admin/firebase` and force a copy with `POST /api/admin/firebase/sync`.
+Limits: it is a one-way copy (SQLite to Firestore). Rows deleted while the server was off are not removed from Firestore until the doc is rewritten. Tested only against a fake Firestore server, not the real Google service.

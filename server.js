@@ -82,5 +82,5 @@ const server = http.createServer(async (req, res) => {
 module.exports = server;
 if (require.main === module) {
   server.listen(PORT, () => console.log(`ACC Online Assessments running on http://localhost:${PORT}`));
-  require('./lib/notify').start(); backup.startSchedule(); monitor.purge(); setInterval(monitor.purge, 6 * 3600 * 1000).unref();
+  require('./lib/notify').start(); backup.startSchedule(); require('./lib/firestore').start(); monitor.purge(); setInterval(monitor.purge, 6 * 3600 * 1000).unref();
 }

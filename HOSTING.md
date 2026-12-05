@@ -35,3 +35,11 @@ SQLite stays the live database. Setting these environment variables turns on a m
 
 Never copied: password hashes, login sessions, camera snapshots, the email/SMS outbox. Admin can check `GET /api/admin/firebase` and force a copy with `POST /api/admin/firebase/sync`.
 Limits: it is a one-way copy (SQLite to Firestore). Rows deleted while the server was off are not removed from Firestore until the doc is rewritten. Tested only against a fake Firestore server, not the real Google service.
+
+## Render
+1. Put the project on GitHub (private repository). Never commit `data/`, `.env` or a Firebase key.
+2. Render: **New → Web Service**, connect the repository. Runtime Node, build command `echo ok`, start command `node --no-warnings server.js`. (Or **New → Blueprint** to use `render.yaml`.)
+3. Instance type: **Starter or higher** with a **Disk** mounted at `/var/data`. The free instance has no persistent disk, so the database would be erased on every restart or deploy.
+4. Environment: `NODE_VERSION=22.13.0`, `DATA_DIR=/var/data`, `COOKIE_SECURE=1`, `TRUST_PROXY=1`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (first run only), and optionally `FIREBASE_PROJECT_ID` + `FIREBASE_SERVICE_ACCOUNT` (the key JSON pasted as text).
+5. Health check path: `/api/ping`. Render serves HTTPS, so the camera, live video and install-as-app work.
+Not tested on a real Render account.

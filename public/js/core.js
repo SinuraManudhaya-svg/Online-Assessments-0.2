@@ -194,7 +194,7 @@ async function boot(opts={}){
     if(roles.length&&!roles.includes(U.role))return goto(ROLE_HOME[U.role],true);
   }
   fillChrome(U);
-  if(U&&!opts.guest){const x=document.createElement('script');x.src='js/extras.js';document.head.appendChild(x);await new Promise(r=>{x.onload=x.onerror=r})}
+  if(U&&!opts.guest){const x=document.createElement('script');x.src='js/extras.js';document.head.appendChild(x);await new Promise(r=>{x.onload=x.onerror=r});const pc=document.createElement('link');pc.rel='stylesheet';pc.href='css/polish.css';document.head.appendChild(pc);const px=document.createElement('script');px.src='js/polish.js';document.head.appendChild(px)}
   try{if(opts.run)await opts.run(U)}catch(e){showError(e)}
   await endSplash();
 }

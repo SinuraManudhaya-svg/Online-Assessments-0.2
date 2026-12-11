@@ -46,3 +46,4 @@
 - CSV import now reads matching and essay rows (checked with a small script, not a browser upload test).
 - Parents can now message teachers and the administrator (not students); the leaderboard is class-only and opt-in by design. The parent messaging page was tested through the API only, not clicked through in a browser.
 - Subtle animations (card rise-in, button press, dialogs, progress bars); all disabled by the reduce-motion setting.
+- Front-end polish (js/polish.js + css/polish.css): stat numbers count up, header shadow on scroll, back-to-top button, progress bars fill from empty. All off for reduce-motion.
